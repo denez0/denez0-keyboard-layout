@@ -1,0 +1,13 @@
+#!/bin/bash
+cd ~
+cd .config/xkb/
+setxkbmap Canarz basic -option -print | xkbcomp -I. - $DISPLAY
+
+to keyboard_startup.sh;
+chmod +x ~/keyboard_startup.sh 
+; settings-session and startup-application autostart-add
+name Custom Keyboard Layout 
+command ~/keyboard_startup.sh
+on login
+
+Or run lines 2-4 on every login manually
